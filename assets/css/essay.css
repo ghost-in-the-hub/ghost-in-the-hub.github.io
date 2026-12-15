@@ -1,0 +1,142 @@
+/* ============================================================
+   ESSAY.CSS — layered on post.css for long-form personal essays.
+   Serif body, wider measure, quieter headings.
+   ============================================================ */
+
+.essay .post-header { max-width: 700px; padding-top: 3.5rem; }
+
+.essay-kind {
+  font-family: var(--font-serif);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+.essay .post-header-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5.5vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin-bottom: 0.9rem;
+}
+
+.essay-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.essay .post-divider { max-width: 700px; }
+
+/* wider measure for the larger serif text */
+.essay .post-content > *,
+.essay .post-content p,
+.essay .post-content h2,
+.essay .post-content ul,
+.essay .post-content blockquote,
+.essay .post-content hr,
+.essay .post-content figure,
+.essay .post-nav {
+  max-width: 660px;
+}
+
+.essay .post-content p,
+.essay .post-content li {
+  font-family: var(--font-serif);
+  font-size: 1.17rem;
+  line-height: 1.8;
+}
+.essay .post-content p { margin-bottom: 1.5rem; }
+
+.essay .post-content a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+.essay .post-content a:hover { color: var(--accent); }
+
+.essay .post-content h2 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.7rem;
+  line-height: 1.25;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin: 4rem auto 1.25rem;
+  text-wrap: balance;
+}
+.essay .post-content h2::before {
+  content: '';
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+.essay .post-content blockquote {
+  margin: 2.25rem auto;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left-width: 2px;
+  color: var(--text-muted);
+}
+.essay .post-content blockquote p { font-size: 1.1rem; margin-bottom: 0; }
+
+.essay .post-content figure { margin: 2.5rem auto; }
+.essay .post-content figure img { height: auto; }
+
+.essay .post-content hr { margin: 3.5rem auto 2rem; }
+
+.essay .refs-title {
+  font-family: var(--font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim) !important;
+  margin-bottom: 0.75rem !important;
+}
+.essay .post-content ul.refs { padding-left: 1.1rem; }
+.essay .post-content ul.refs li {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  margin-bottom: 0.5rem;
+}
+.essay .post-content ul.refs a { color: var(--text-muted); text-decoration-color: var(--border); }
+.essay .post-content ul.refs a:hover { color: var(--accent); }
+
+.essay-source {
+  font-family: var(--font-sans) !important;
+  font-size: 0.85rem !important;
+  color: var(--text-muted) !important;
+  margin-top: 3rem !important;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.essay .post-nav { margin-top: 2rem; padding: 0; }
+
+@media (max-width: 640px) {
+  .essay .post-content p,
+  .essay .post-content li { font-size: 1.08rem; line-height: 1.75; }
+  .essay .post-content h2 { font-size: 1.45rem; margin-top: 3rem; }
+}
+
+/* Vignette pieces: short scenes separated by a small accent rule */
+.essay .post-content.vignettes hr {
+  width: 2.25rem;
+  margin: 3.5rem auto;
+  border-top: 2px solid var(--accent);
+}
+.essay .post-content.vignettes .post-nav { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }

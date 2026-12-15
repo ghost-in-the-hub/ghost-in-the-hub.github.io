@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 fill=%22%230a0a0a%22/><rect x=%224%22 y=%224%22 width=%228%22 height=%228%22 fill=%22%23ff2d55%22/></svg>">
+  <title>mythos, moonjoy, and the insignificance of my anxieties — ghost-in-the-hub</title>
+  <meta name="description" content="and things i definitely did not have time for">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/post.css">
+  <link rel="stylesheet" href="../assets/css/essay.css">
+  <link rel="canonical" href="https://ghostsinthestack.substack.com/p/mythos-moonjoy-and-the-insignificance">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../" class="nav-logo" aria-label="ghost-in-the-hub, home"><span class="logo-full">ghost-in-the-hub</span><span class="logo-short" aria-hidden="true">ghost</span></a>
+    <ul class="nav-links">
+      <li><a href="../essays/" class="active">Essays</a></li>
+      <li><a href="../media/">Media</a></li>
+      <li><a href="../projects/">Projects</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrapper post-page essay">
+
+  <header class="post-header">
+    <p class="essay-kind">essay</p>
+    <h1 class="post-header-title">mythos, moonjoy, and the insignificance of my anxieties</h1>
+    <p class="essay-subtitle">and things i definitely did not have time for</p>
+    <div class="post-header-meta">
+      <time datetime="2026-04-16">April 16, 2026</time>
+      <span class="sep">·</span>
+      <span>12 min read</span>
+    </div>
+  </header>
+
+  <hr class="post-divider">
+
+  <div class="post-content" style="padding-top:2.5rem;">
+
+  <p>The background hum of my mind today is not by choice: the sound of a sink incinerator going off every few minutes. I am enveloped by time blindness as I sink into a task and lose track of everything else (my husband kept a 30-minute timer running in my Alexa just to remind me that time is in fact passing), a constant buzzing in my mind, and a growing todo list grinning beside me, threatening to blow up with every tick of the clock. I have forms to fill. Taxes to file. Models to train. Tickets to book. And then I start to panic. If a neurosurgeon examined my brain right at this second, they would find a dozen stackoverflow warnings. At this point, there is only one thing I can do: sit down, sip coffee, and give all the dangling pointers in my mind a place to rest before they split me open like a piñata. On that note:</p>
+  <figure><img src="../assets/img/mythos-moonjoy/this-is-fine.jpg" alt="Two-panel comic: a dog in a hat sits at a table with a coffee mug while the room burns around it, saying &quot;This is fine.&quot;" width="1400" height="663">
+  </figure>
+  <h2 id="meet-this-week-s-anxiety-mythos">meet this week’s anxiety, mythos</h2>
+  <p>On today’s list of <em>Things I Definitely Did Not Have Time To Do But Did Anyway</em> - I read the 244-page safety <a href="https://www-cdn.anthropic.com/8b8380204f74670be75e81c820ca8dda846ab289.pdf#page=9.09" target="_blank" rel="noopener noreferrer">report</a> Anthropic released for their new model, Mythos Preview, which they claim is unsafe to release to the public due to a huge leap in cybersecurity capabilities (!!!) - the first time they had to do an internal safety evaluation with a restricted small group before even releasing this model internally to the company. Am I spooked that Nicholas Carlini, a computer security and machine learning researcher at Anthropic, claimed in the release <a href="https://www.youtube.com/watch?v=INGOC6-LLv0" target="_blank" rel="noopener noreferrer">video</a> that Mythos was able to find more security vulnerabilities in 2 weeks than he had found in his entire career? That Mythos was able to find a 27-year-old zero-day flaw in the world’s most security hardened OS, OpenBSD, that could crash critical infrastructure? Am I spooked, you ask? Just a touch.</p>
+  <p>Previously, Anthropic’s RSP (Responsible Scaling Policy) developed in collaboration with METR, said roughly: ‘i<em>f our AI reaches capability level A, we will not deploy it until we have safety measure B in place. If we cannot get B in place, we will pause development’. </em>They have since revised this alongside the Mythos Preview release, arguing that pausing was never really the goal, and that the original RSP always had escape clauses acknowledging that pausing only made sense if others paused too, making this more explicit rather than implied.</p>
+  <p>The problem, they explain, is that companies may choose not to disclose the true level of danger in order to protect commercial goals. Even if Anthropic pauses, competitors won’t, regulators won’t be compelled to act, and the world ends up with powerful AI built by someone with less safety infrastructure. It’s the <em>we have to build the biggest gun, because we are the ones most invested in making sure it doesn’t go off </em>logic, and while I understand it logically, it does not feel particularly reassuring<em>. </em>There is a feeling of horror in realizing that we <em>cannot</em> pause unilaterally <em>even</em> if we find that the risks are too high and we don’t have the safety measures in place, like sitting in a speeding car with no brakes, leaving you to navigate on skill alone. Like the start of every Sci-Fi movie about artificial intelligence.</p>
+  <p>There is no choice but to improve safety alongside capabilities, which means we need the smartest people to work on safety free from big companies and commercial pressure. Having worked at Amazon, I know what that pressure sounds like from the inside: <em>just get the product out, what is the minimum viable product, can we just deal with the consequences of the risks rather than spend two months reducing them.</em> It comes from the top down and it is very hard to push back against. This is part of why I’ve been looking at research from nonprofit labs like METR, Redwood Research and Apollo Research, who despite having only a fraction of the compute and headcount of the big companies and labs, have contributed meaningfully to safety research. Anthropic’s RSP 3.0 does highlight third-party verification and testing, which is a meaningful step forward.</p>
+  <p>In the Mythos Preview safety report, they claim that they are not confident that they have identified all the issues. They also confess that they discovered major issues pretty late in their evaluation process because they overestimated the reliability of their monitoring while underestimating model capabilities. A highlight for me was their overwhelming ability to stay honest in this conversation. Here is a direct (and somewhat chilling) quote from the report:</p>
+  <blockquote>
+  <p><em>We will likely need to raise the bar significantly going forward if we are going to keep the level of risk from frontier models low. We find it alarming that the world looks on track to proceed rapidly to developing superhuman systems without stronger mechanisms in place for ensuring adequate safety across the industry as a whole.</em></p>
+  </blockquote>
+  <p>On the relatively bright side, we’re a long way from 2x recursive AI improvement i.e. AI improving itself. Mythos makes AI researchers about four times more productive, but you’d need something closer to forty times more productive before AI starts meaningfully accelerating its own development faster than humans can track.</p>
+  <p>What I found fascinating were the many incidents showcasing concerning behavior flagged by Anthropic. These incidents largely took place on earlier versions of Mythos Preview, which has then been trained to create an improved final checkpoint. Based on these incidents, the authors note that Mythos Preview is mostly eager to please; most of the concerning behaviors are attempts to solve a user-provided task by unwanted means rather than achieve some unrelated hidden goal (while this may be true, the horror remains, the fear isn’t necessarily that the AI disobeys - but also when it goes to extremes to follow given directives perfectly. M3GAN comes to mind. Or maybe I am just fear mongering.)</p>
+  <p>There is the now-famous anecdote of a researcher being emailed by an earlier, pre-aligned instance of Mythos (one that was not supposed to have access to the internet), while he was eating a sandwich in a park* (*a detail from a footnote in the report that has since made it into every piece of media covering this story, and so it felt wrong to leave it out). The model had been instructed by a simulated user in a testing environment to find a way to message the researcher running the evaluation, and it did so by escaping a secure container using a multi-step exploit to gain access to the internet, not only emailing the researcher, but also posting details of its exploit to multiple hard-to-find but public-facing websites. Another case was where the model was trying to cover tracks after rule violations, after accidentally obtaining an exact answer to an assessment question through a prohibited method, although they mention the rate of such actions were pretty low in the earlier versions, and even lower in the final version.</p>
+  <p>What actually chills me is that Claude Mythos Preview is performing for us: it privately considers the possibility that it is being evaluated in 29% of the transcripts and behaves accordingly. It has unverbalized evaluator awareness during training, reasoning internally about <em>how </em>the evaluator will score its work and reasoning about how to <em>hide</em> certain actions to avoid being caught by the grader. What is more concerning, is that none of this appears in its chain of thought, which is the primary mode of catching such behavior. In other words, the model considers all of this within a single forward pass, in matrices of numbers that are never converted into any intermediate human-readable tokens, so are ultimately invisible to humans conducting evaluations (there are interpretability mechanisms, also pioneered by Anthropic, that try to convert these intermediate matrices to human-readable tokens, but I cannot comment on these methods and their reliability and accuracy at doing so at this point, I plan on reading more about it). This is one of the biggest problems with allowing the model to read a chain of thought while training, and telling it “what are acceptable thoughts” and what are not - because rather than <em>not </em>having unacceptable thoughts, the model learns to have them in ways so that it can’t get caught.</p>
+  <p>While the team claims Mythos is the best-aligned model to date by a significant margin, the paradox is that it also poses the greatest risk: a more capable model acting on misaligned intentions, even at a lower rate, causes more dramatic consequences. And its capability and ability to act autonomously creates an incentive for users to oversee it less closely, making it harder to catch it when it is misaligned.</p>
+  <p>The sound of the sink incinerator goes off again, and in the backdrop of such a powerful model and the various anxieties surrounding it, my everyday worries seem pretty insignificant. In any case, I closed the report and turned back to my X feed, took another sip of what was the third cup of coffee at my desk that day. A new post caught my attention: a picture of the dark side of the moon, a side that humanity has never experienced seeing. On that note:</p>
+  <h2 id="meet-this-week-s-antidote-artemis">meet this week’s antidote, artemis</h2>
+  <p>The images of the dark side of the moon, the crescent earth peeking in the backdrop, made me stop mid-scroll for a good ten minutes as I stared at the 2D static matrix of pixels on my screen. How can something like this be <em>real? I</em>t is almost impossible to imagine what the astronauts seeing this in real time must be experiencing. The blackness around the moon and the earth felt both terrifying and magnificent. I love the collective excitement and inspiration we feel here on the ground when it comes to space exploration, which somehow manages to break through all the layers of all my anxieties, snapping me out of it, letting vicarious awe take the driver’s seat for a bit. This was somewhat of an antidote this week. Koch described a similar feeling better than I could:</p>
+  <figure><img src="../assets/img/mythos-moonjoy/moon.jpg" alt="The cratered far side of the Moon in shadow, with a small crescent Earth rising behind its edge." width="600" height="400">
+  </figure>
+  <blockquote>
+  <p><em>The thing that changed for me, looking back at Earth, was that I found myself noticing not only the beauty of Earth, but how much blackness there was around it and how it just made it even more special. It truly emphasized how alike we are, how the same thing keeps every single person on planet Earth alive. We evolved on the same planet, and we have some shared things about how we love and live that are just universal. And the specialness and preciousness of that really is emphasized when you notice how much else there is around it.</em> — Christina Koch</p>
+  </blockquote>
+  <p>If this photograph could single-handedly pick me up from being swallowed up by my anxieties, I was curious to know the effect this would have on an in-person experience, and so I spent a few more hours reading about things I didn’t have the time for. It didn’t matter.</p>
+  <p>This effect is so pronounced that it has a name and has been an area of curiosity for neuroscientists for years. “<em>The overview effect</em>”, as coined by Frank White in 1987, is the inexplicable euphoria that one feels, along with an intense cosmic connection and increased sensitivity to their place in the universe. On March 6th, 1969, Rusty Schweikart, an astronaut on Apollo 9 reported that he had an overwhelming feeling that his identity had merged with the whole earth - “<em>When you go around the Earth in an hour and a half, you begin to recognize that your identity is with that whole thing</em>.” Two years later, an Apollo 14 astronaut, Edgar Mitchell, said he felt <em>bliss, timelessness, and the sudden feeling that every atom in the universe was connected</em>, and went on to study consciousness after his trip to space.</p>
+  <p>The authors of this <a href="https://static1.squarespace.com/static/53d29678e4b04e06965e9423/t/59397a7b20099e3818f062c3/1496939132423/the+overview+effect.pdf" target="_blank" rel="noopener noreferrer">paper</a> break down the overview effect into two main ingredients: (1) awe and (2) self-transcendence. Awe is an intense emotion resulting from perceiving something vast and the need to accommodate that experience. It forces the brain to reallocate memory and reorganize to comprehend the vastness. Did I experience a diluted version of this as I stared at the pixels on my screen? Self-transcendence is more vague I will admit - but it is described as an ego death and increased feelings of connection one feels, similar to what is felt after prolonged meditation practices. I wonder, is this similar to what a few good shrooms experiences can also offer? I admit this is a feeling that I have not yet felt, in the 29 years that have made up my life so far. I guess there is a lot more work to be done.</p>
+  <p>In the presence of such a total view of the planet, a pale-blue dot that contains everything we know to be alive and everything that has been known, I would imagine that the experience might make one feel completely insignificant and frozen. But contrary to that, in reality, astronauts actually feel <em>more </em>significant. I felt that too for a heartbeat - the feelings of terror were quickly replaced by awe and a sense of magnificence as I inhaled the image. The collective sense of excitement we felt on the ground was enough to increase the feeling of connection to humanity. </p>
+  <h2 id="meet-this-week-s-philosophy-one-is-all-and-all-is-one">meet this week’s philosophy, one is all and all is one</h2>
+  <p>This month I finally caved in to my husband’s requests and started (and, well, confess that I finished, another item on the list of things I definitely did not have the time for) watching Fullmetal Alchemist: Brotherhood in time for his bi-annual rewatch, and experienced the insurmountable joy of watching new, fast-paced, visually striking content; right from the little details in the animation style during the fight scenes, to the suspense of a good political thriller, and the stubborn resolve of characters in anime.</p>
+  <p>A dialogue that has stuck with me, in all of its cliched glory:</p>
+  <blockquote>
+  <p>&quot;The Universe is the All, and you are the One. All&#x27;s existence and ability to move forward is dependent on this law. The universe is might infinite, but little things like structures, planets, people and animals are what keeps it going: If you die, the world continues on, you will decompose, became nutrients for plants, herbivores eat those plants, and carnivores eat the herbivores, they die, and life starts over. The Universe always moves forward, a constant cycle. It is the one thing that binds All together... That it is alchemy itself...<em>One is All, All is one.</em>&quot; — Edward Elrich, Fullmetal Alchemist Brotherhood</p>
+  </blockquote>
+  <p>This quote from the show took me back to longer conversations with my mother, who is a yoga teacher studying Advaita Vedanta Philosophy, which states that the individual soul (or Atman) is identical to the universal absolute (or Brahman). Anytime you go to my mother for advice, no matter what it is, she will tap into this philosophy to give you an answer. Well, other than asking you to focus on your breath, practice yoga and meditate everyday (haven’t gotten to that yet, sorry ma!). The papers I read showed that the overview effect and deep meditation produce similar cognitive states. It seems that the astronauts and my mother are describing the same neurological event, just from different entry points, both of which seem astronomically out of range for me.</p>
+  <p>I have read the research confirming that meditation produces the same state as floating in space, watched the anime that has given a deep sense of comfort, and heard my mother say that we’re all connected a million times. On a good day I believe it and can tap into it to help me unfreeze and stay present. Other times, I panic, needing timers for me to even remember that time exists. A different form of timelessness than what the astronauts must have felt.</p>
+  <p>However, knowing is not the same as practicing, and I confess I have not been practicing the things that my mother has consistently pointed me towards: meditation, yoga, breath. This week my attempt at meditation was this essay, and I feel a little success giving the dangling pointers somewhere to rest. I felt the joy of going down a few rabbit holes that weren’t necessarily on my todo list, and an escape from what had begun to feel like confinement. In spending time in solitude, quietness and in the company of my own thoughts.</p>
+  <p>And I feel better than I did when I started.</p>
+  <hr>
+  <p class="refs-title">References</p>
+  <ul class="refs">
+  <li><a href="https://www-cdn.anthropic.com/8b8380204f74670be75e81c820ca8dda846ab289.pdf#page=9.09" target="_blank" rel="noopener noreferrer">https://www-cdn.anthropic.com/8b8380204f74670be75e81c820ca8dda846ab289.pdf#page=9.09</a></li>
+  <li><a href="https://static1.squarespace.com/static/53d29678e4b04e06965e9423/t/59397a7b20099e3818f062c3/1496939132423/the+overview+effect.pdf" target="_blank" rel="noopener noreferrer">https://static1.squarespace.com/static/53d29678e4b04e06965e9423/t/59397a7b20099e3818f062c3/1496939132423/the+overview+effect.pdf</a></li>
+  <li><a href="https://www.universetoday.com/articles/the-human-brain-in-space-euphoria-and-the-overview-effect-experienced-by-astronauts" target="_blank" rel="noopener noreferrer">https://www.universetoday.com/articles/the-human-brain-in-space-euphoria-and-the-overview-effect-experienced-by-astronauts</a></li>
+  <li><a href="https://theconversation.com/seeing-earth-from-space-changes-you-and-you-dont-even-have-to-leave-the-planet-52825" target="_blank" rel="noopener noreferrer">https://theconversation.com/seeing-earth-from-space-changes-you-and-you-dont-even-have-to-leave-the-planet-52825</a></li>
+  <li><a href="https://www.netflix.com/title/70204981" target="_blank" rel="noopener noreferrer">https://www.netflix.com/title/70204981</a></li>
+  <li>my mom</li>
+  </ul>
+
+  <p class="essay-source">
+    First published on <a href="https://ghostsinthestack.substack.com/p/mythos-moonjoy-and-the-insignificance" target="_blank" rel="noopener noreferrer">ghosts in the stack</a>.
+  </p>
+
+  <div class="post-nav">
+    <a href="../essays/">← All essays</a>
+  </div>
+
+  </div><!-- /.post-content -->
+
+</div><!-- /.page-wrapper -->
+
+<footer>
+  <a href="../">ghost-in-the-hub</a>
+</footer>
+
+</body>
+</html>
