@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>lake union report · ghost-in-the-hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0a0a'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23ff2d55'/%3E%3C/svg%3E"><style>
+body{font:17px/1.65 'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;max-width:46rem;margin:2.2rem auto 4rem;padding:0 1.25rem;color:#e2e2e2;background:#0a0a0a}
+a{color:#ff2d55;text-decoration:none}a:hover{text-decoration:underline}
+.back{font-size:.9rem;margin-bottom:2rem}.back a{margin-right:1rem}
+h1{font-size:1.9rem;line-height:1.2;margin-bottom:.3rem;font-weight:600}
+h2{font-size:1.3rem;margin-top:2.4rem;border-bottom:1px solid #222;padding-bottom:.2rem;font-weight:600}
+h3{font-size:1.08rem;margin-top:1.6rem;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.9rem;line-height:1.4;width:100%}
+th,td{border-bottom:1px solid #222;padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{border-bottom:2px solid #555}
+code{font:.85em ui-monospace,Menlo,monospace;background:#1a1a1a;padding:.05rem .3rem;border-radius:3px}
+li{margin:.25rem 0}
+</style></head><body><div class="back"><a href="./">&larr; the town</a><a href="../../">ghost-in-the-hub</a></div><h1>Lake Union: Two Days in a Town of 29 Generative Agents</h1>
+<p><em>A replication-and-extension report in the format of Park et al., "Generative Agents: Interactive Simulacra of Human Behavior" (arXiv 2304.03442).</em></p>
+<h2>Abstract</h2>
+<p>We rebuilt the Smallville sandbox as a Seattle Lake Union neighbourhood and populated it with 29 generative agents: 27 locals with pre-written ties and two newcomers, a married couple who know nobody. The agents run on the original architecture (memory stream, retrieval, reflection, planning) with <code>gpt-4o-mini</code>. Over two simulated days the town held 327 conversations, grew from 39 scripted relationships to 119 pairs who had spoken, spread news of a pub trivia night from 1 agent to 16, and invented four events nobody was given. Six agents turned up to the trivia night. We also found three failures the original paper only touches on: agents cannot be strangers, agents turn most conversations into plans, and new places stay empty. Two of the three were largely fixed with small prompt changes, which we measure. A simulated day costs about $7 to $8 and 15 to 18 hours of wall-clock time.</p>
+<h2>1. Introduction</h2>
+<p>The original paper showed 25 agents producing believable individual behaviour and three emergent social behaviours: information diffusion, relationship formation and coordination. Its headline case was a Valentine's Day party seeded in one agent.</p>
+<p>We ask a slightly different question. The original town starts with everyone already embedded. What happens to two people who arrive with no ties, an explicit goal of making friends, and a habit of hosting odd parties? We seed no party date. The couple are told only that they want to host a "Hyperfixation Presentation Party" once they know enough people.</p>
+<p>This report covers the first two simulated days (Wed 1 and Thu 2 December 2027). It is a small sample and the numbers below are descriptive.</p>
+<h2>2. The town</h2>
+<p><strong>Map.</strong> 140 x 126 tiles, built from the original tileset: Fremont Cafe, The Fremont Pub, a supply store, a pharmacy, Gas Works Park, Lake Union Park, a university, an Amazon office, and a new commercial strip on the south edge with three coffee shops, two bakeries, a dog-friendly brewery, a board game shop and a paddleboard club.</p>
+<p><strong>Agents.</strong> Each agent is one paragraph of biography plus a daily routine, as in the original.</p>
+<ul>
+<li><em>Newcomers:</em> Ruth (applied scientist, introverted, ADHD, paints, shuffle-dances, counts protein) and Concept8 (software engineer, autistic, runs, brews, builds furniture). Married, moved in two weeks ago.</li>
+<li><em>Locals:</em> 27 residents spanning ages, the LGBTQ spectrum and politics from socialist organiser to populist veteran, including an owner for every venue.</li>
+</ul>
+<p><strong>Seeds.</strong> 39 of the 406 possible pairs are named in each other's biographies. Eleven recurring events (book club, trivia, a rent-control debate, game night and others) exist only in their organisers' biographies. Three tensions are written in: a bike-lane dispute, a coffee rivalry and a boat repairer's distrust of a student sampling the lake.</p>
+<h2>3. Changes to the architecture</h2>
+<p>The cognitive architecture is unchanged. The engineering around it is not:</p>
+<ul>
+<li><strong>Headless stepping.</strong> The backend advances itself; no browser tab is needed.</li>
+<li><strong>Parallel planning.</strong> Perception, retrieval and planning run for all agents at once; reactions and conversations stay sequential.</li>
+<li><strong>Hourly saves and step retries</strong>, so a malformed model reply does not end a run.</li>
+<li><strong>Open houses.</strong> The original blocks agents from entering other people's homes, which makes house parties impossible. Spatial memory now decides which homes are visitable.</li>
+<li><strong>Two conversation changes</strong>, introduced at 8 AM on day two and evaluated in Section 5.</li>
+</ul>
+<h2>4. Emergent social behaviour</h2>
+<h3>4.1 Information diffusion</h3>
+<p>We count an agent as reached once they take part in a conversation that mentions the event. This is weaker than the paper's method of interviewing each agent.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>In biographies</th>
+<th>Reached by end of day 1</th>
+<th>End of day 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rent-control debate</td>
+<td>3</td>
+<td>16 (55%)</td>
+<td>18 (62%)</td>
+</tr>
+<tr>
+<td>Pub trivia night</td>
+<td>1</td>
+<td>11 (38%)</td>
+<td>16 (55%)</td>
+</tr>
+<tr>
+<td>Book club</td>
+<td>6</td>
+<td>13</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Friday game night</td>
+<td>2</td>
+<td>9</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Open mic (invented)</td>
+<td>0</td>
+<td>7</td>
+<td>12 (41%)</td>
+</tr>
+<tr>
+<td>Hyperfixation party</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Yappy hour at the brewery</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trivia spread from one host to over half the town, faster than the paper's party (4% to 52% over two days). Two items did not spread at all. The newcomers never mentioned their party to anyone, and the brewery owner had almost no conversations.</p>
+<h3>4.2 Relationship formation</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pairs who have spoken</th>
+<th>Density (of 406)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scripted ties at start</td>
+<td>39</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>End of day 1</td>
+<td>79</td>
+<td>0.19</td>
+</tr>
+<tr>
+<td>End of day 2</td>
+<td>119</td>
+<td>0.29</td>
+</tr>
+</tbody>
+</table></div>
+<p>Of the 119 pairs, 94 were not scripted. The paper reports density rising from 0.167 to 0.74 over two days, using mutual awareness and not conversation, so the figures are not directly comparable.</p>
+<p><strong>The newcomers.</strong> Ruth spoke with 7 locals on day one and 8 on day two; Concept8 with 6 and 8. Their strongest early ties are an Amazon colleague and a boat repairer who distrusts tech. Despite the "one new place a day" goal, Ruth spent 17.5 and 18.8 hours at home.</p>
+<h3>4.3 Coordination</h3>
+<ul>
+<li><strong>Trivia.</strong> By 8 PM Thursday six agents were at the pub: the host and five who had heard by word of mouth. In the paper, 5 of 12 invitees attended the party. Ruth was invited directly on day one and stayed home painting.</li>
+<li><strong>Invented events.</strong> Four events appeared that no biography contains: an open mic night, a park cleanup, a community birdhouse build (grown from one agent's single birdhouse), and a coffee-and-pastry pairing between two shop owners. None has yet reached its date, so whether anyone attends is untested.</li>
+</ul>
+<h2>5. Failures and interventions</h2>
+<h3>5.1 Agents cannot be strangers</h3>
+<p>On day one, in 58 of 59 first-ever conversations between agents with no scripted tie, the opening line used the other agent's name. Locals greeted the newcomers as old acquaintances. The cause is that perception records "Bart Quinn is repairing the pier", so every agent knows every name on sight.</p>
+<p><em>Intervention:</em> when neither agent has spoken to the other and neither biography names the other, the speaker is told they do not know this person. After the change the figure was 0 of 35.</p>
+<h3>5.2 Conversations are long and end in plans</h3>
+<p>Day-one conversations had a median of 14 lines against a hard cap of 16, and 38% contained plan-making language (a keyword proxy). The paper notes the same tendency toward agreeable, cooperative agents.</p>
+<p><em>Intervention:</em> a prompt instruction to hold opinions and not make plans with new acquaintances, and a cap of 8 lines.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Median lines per conversation</td>
+<td>14</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Conversations with plan-making language</td>
+<td>38%</td>
+<td>21%</td>
+</tr>
+<tr>
+<td>Conversations per day</td>
+<td>141</td>
+<td>186</td>
+</tr>
+</tbody>
+</table></div>
+<p>Disagreement now surfaces in small ways (a cafe owner dismissing "that sour stuff they're serving down south"). Open political conflict has not appeared: the scripted bike-lane dispute came up once in two days.</p>
+<h3>5.3 New places stay empty</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Venue</th>
+<th>Visitors, day 1</th>
+<th>Day 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fremont Cafe</td>
+<td>18</td>
+<td>19</td>
+</tr>
+<tr>
+<td>The Fremont Pub</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Meeple Harbor Board Games</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Good Dog Brewing</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Bright Side Coffee Lab</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Halfway Roasters, Butter Theory, Paddle Club</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The paper observes that agents overuse a few locations as the world grows. Here it is severe: two thirds of the town passes through one cafe while three venues have had no customers. Nobody has touched a paddleboard. This is not fixed.</p>
+<h3>5.4 Operational failures</h3>
+<ul>
+<li><strong>Wake-up times.</strong> "5:30am" failed to parse and seven agents silently woke at 8 AM.</li>
+<li><strong>A recurring crash</strong> in one prompt caused 60 of 61 step retries after the day-two resume.</li>
+<li><strong>Budget.</strong> When the API key hit its spend cap, the town froze mid-morning and retried the same ten seconds for two days.</li>
+</ul>
+<p>All three are fixed.</p>
+<h2>6. Cost</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Day 1</th>
+<th>Second 24 hours (8 AM Thu to 8 AM Fri)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model calls</td>
+<td>78,926</td>
+<td>85,795</td>
+</tr>
+<tr>
+<td>Input tokens</td>
+<td>36.0M</td>
+<td>47.0M</td>
+</tr>
+<tr>
+<td>Wall-clock time</td>
+<td>15.3 h</td>
+<td>17.7 h</td>
+</tr>
+<tr>
+<td>Cost (estimated from tokens)</td>
+<td>$6.60</td>
+<td>$8.30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shorter conversations did not reduce cost, because agents had more of them and prompts grow with memory. A simulated month at this rate is about three weeks of continuous running and over $200; a simulated year is not practical without a coarser mode.</p>
+<h2>7. Discussion</h2>
+<ul>
+<li><strong>Diffusion and attendance replicate</strong> with a cheaper model and a larger, more varied cast.</li>
+<li><strong>Believability failures are mostly information leaks.</strong> The stranger problem was not a personality flaw in the model; agents were handed knowledge they should not have had. One sentence of context removed it.</li>
+<li><strong>The agreeable default is harder.</strong> Instructions reduce plan-making and shorten talk, but conflict written into biographies still fades in conversation.</li>
+<li><strong>Intent does not become action by itself.</strong> Ruth's goal says explore; her routine says stay home; the routine wins. The party has not been mentioned once.</li>
+<li><strong>Limitations.</strong> Two simulated days, one run, one model. Diffusion is measured by conversation participation, not agent interviews. The plan-making figure is a keyword proxy. Costs are estimated from token counts.</li>
+</ul>
+<h2>8. Next</h2>
+<ol>
+<li>Run to the first weekend to see whether the invented events are attended.</li>
+<li>Watch for the newcomers' first invitation to their own party.</li>
+<li>Address venue concentration, likely by seeding regulars or changing how agents choose where to go.</li>
+</ol></body></html>
