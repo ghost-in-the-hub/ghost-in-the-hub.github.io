@@ -1,5 +1,5 @@
 /* Media log: reads media/media.json and renders it grouped by status.
-   Entry: { title, kind, status: "now" | "done" | "dropped", by?, date? ("2026-04" or "2026-04-16"), note? } */
+   Entry: { title, kind, status: "now" | "done" | "dropped", by?, date? ("2026-04" or "2026-04-16"), note?, url? } */
 (function () {
   const el = document.getElementById('media');
   if (!el) return;
@@ -21,7 +21,7 @@
   const row = i => `
     <div class="media-row">
       <span class="media-kind">${esc(i.kind)}</span>
-      <span class="media-title">${esc(i.title)}${i.by ? `<span class="media-by">${esc(i.by)}</span>` : ''}</span>
+      <span class="media-title">${/^https?:\/\//.test(i.url || '') ? `<a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>` : esc(i.title)}${i.by ? `<span class="media-by">${esc(i.by)}</span>` : ''}</span>
       <span class="media-date">${esc(fmt(i.date))}</span>
       ${i.note ? `<p class="media-note">${esc(i.note)}</p>` : ''}
     </div>`;

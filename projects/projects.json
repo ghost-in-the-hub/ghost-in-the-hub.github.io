@@ -1,8 +1,9 @@
 [
   {
     "slug": "lake-union/index",
-    "title": "lake union",
+    "title": "fun seattle simulation",
     "description": "just a fun take on simulacra. forked from generative_agents, modified to seattle and seeded with new characters.",
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "poster": "projects/lake-union/map.png"
   }
 ]
