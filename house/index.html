@@ -95,7 +95,8 @@ html,body{font-size:16px}
 #pbody blockquote{margin:0 0 14px}
 #q{font-size:18px} #results li small{font-size:13px}
 #start h1{font-size:32px} #start button{font-size:19px}
-#home{font-size:14px;color:var(--cream);background:rgba(21,13,36,.75);padding:2px 8px;border:2px solid var(--plum);text-decoration:none}
+#panel{bottom:54px}
+#home{position:fixed;right:16px;bottom:14px;z-index:8;font-size:14px;color:var(--cream);background:rgba(21,13,36,.75);padding:2px 8px;border:2px solid var(--plum);text-decoration:none}
 #home:hover{color:var(--amber)}
 #pfoot a.btn[hidden]{display:none}
 </style>
@@ -107,13 +108,13 @@ html,body{font-size:16px}
 <div id="right" hidden>
   <canvas id="map" class="card" width="132" height="132" title="Click a room to go there"></canvas>
   <div id="stat">pages delivered: <span id="delivered">0</span></div>
-  <a id="home" href="../">ghost-in-the-hub</a>
 </div>
 <div id="keys" hidden>
   <b>WASD</b> walk · <b>mouse</b> look · <b>click</b> a book or poster to open it · <b>/</b> search · <b>R</b> random<br>
   <b>F</b> fly <span id="k-fly"></span> · <b>T</b> threads <span id="k-thr" class="on">on</span> · <b>M</b> music <span id="k-mus">off</span> · <b>P</b> pixels <span id="k-pix">HD</span> · <b>G</b> house guide · <b>Esc</b> free the mouse<br>
   <b>Outside</b> every piece floats over its room · drag to orbit · scroll to zoom · right-drag to slide · click a roof to drop into that room
 </div>
+<a id="home" href="../">&larr; ghost-in-the-hub</a>
 <div id="cross"></div>
 <div id="tip" class="card"><b id="tipt"></b><span id="tips"></span></div>
 
