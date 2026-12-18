@@ -38,6 +38,7 @@
           <div class="stream-kind">${SOURCES[item.kind].label}</div>
           <h2 class="stream-title"><a href="${esc(href(item))}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(item.title)}</a></h2>
           ${item.description ? `<p class="stream-desc">${esc(item.description)}</p>` : ''}
+          ${/^https:\/\//.test(item.repo || '') ? `<p class="stream-desc"><a href="${esc(item.repo)}" target="_blank" rel="noopener noreferrer">github</a></p>` : ''}
         </div>
       </article>`;
   }

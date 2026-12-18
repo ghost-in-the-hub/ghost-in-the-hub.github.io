@@ -1,5 +1,12 @@
 [
   {
+    "slug": "secret-hitler/index",
+    "title": "ai agents deception: secret hitler",
+    "description": "",
+    "date": "2026-12-18",
+    "repo": "https://github.com/ghost-in-the-hub/secret-hitler-bench"
+  },
+  {
     "slug": "lake-union/index",
     "title": "fun seattle simulation",
     "description": "just a fun take on simulacra. forked from generative_agents, modified to seattle and seeded with new characters.",
